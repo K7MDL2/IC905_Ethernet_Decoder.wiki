@@ -10,12 +10,12 @@ My first goal was to activate a GPIO pin upon TX and RX.  Saving the GPIO part f
  
 I created a 1-line tcpdump script to pipe into simple Python programs to further explore the IP messages.  The below script can be run on the command line and you will see the last line of the 306 byte long message.  Delete everything after the 306 to see the whole message.  Change the length from 306 to 290 or other lengths to see VFO events and more per the earlier emails.   
  
-I called this script spy1 (set it executable)
+I called this script Cap905 (set it executable).  The script output is piped into Proc905.py.
  
 sudo tcpdump -n -l -i eth0 -A -x dst port 50004 and length == 306 | grep --line-buffered "0x0120:" | stdbuf -oL strings -n10
  
 These events generate 306 byte long messages.  There may be more.  I have not tried all the controls yet. 
- 
+
 PTT
 0x0123 (last byte)
 TX = 01
