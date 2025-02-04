@@ -10,7 +10,7 @@ My first goal was to activate a GPIO pin upon TX and RX.  Saving the GPIO part f
  
 I created a 1-line tcpdump script to pipe into simple Python programs to further explore the IP messages.  The below script can be run on the command line and you will see the last line of the 306 byte long message.  Delete everything after the 306 to see the whole message.  Change the length from 306 to 290 or other lengths to see VFO events and more per the earlier emails.  
 
-There are several TCP message sizes that contain the VFO values, so far it seems the selected VFO value is always at 0x00b8 and the unselected VFO is at 0x00c4 in each of these TCP port 50004 messages (this is relative to the start of the TCP payload data, not the total packet length which is 66 bytes longer).  I observed that when at least one of the VFOs is in CW mode, extra data is tacked onto the messages, probably for things like CW in sideband offsets and such.  Probably happens for other modes like DV as well.
+There are several TCP message sizes that contain the VFO values, so far it seems the selected VFO value is always at 0x00b8 and the unselected VFO is at 0x00c4 in each of these TCP port 50004 messages (this is relative to the start of the TCP payload data, not the total packet length which is 66 bytes longer).  I observed that when at least one of the VFOs is in CW mode, extra data is tacked onto the messages, probably for things like CW in sideband offsets and such.  Probably happens for other modes like DV as well.  
  
 I called this script Cap905 (set it executable).  The script output is piped into Proc905.py.
  
@@ -78,6 +78,6 @@ On the exact 1Hz transition between bands the 290 byte message may not occur or 
 
 With this data I can add frequency bands to the Python script along with the existing PTT events.  Then add GPIO to do something with that data.
 
-If you swap VFOs the values swap positions in the 290 byte message.  Seems like many messages share the same base data like VFOs and mode, then tack on extras stuff at times.  
+If you swap VFOs the values swap positions in the 290 byte message.  Seems like many messages share the same base data like VFOs and mode, then tack on extras stuff at times.  If the selected VFO is in FM with duplex enabled then the unselected VFO will be the RX +/- the duplex offset, not the VFOB frequency.
 
 As of 4 Feb 2025 I have replaced the scripts with a standalone Python program using scapy which is a Python extension of tcpdump and can use the same BPF packet filtering rules I used in the scripts.   I still use teh tcpdump command line at times to review the full traffic and learn more about the messages.  There are several print lines in the Python program TCP905.py that detail packet and payload lengths, do a hex dump, or show other extracted data.  I also have various BPF filter rules commented out to explore different size messages.
