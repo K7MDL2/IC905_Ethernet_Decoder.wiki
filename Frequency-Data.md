@@ -1,6 +1,6 @@
-In the packet captures values for the 2 VFOs can be found.  They swap places when you swap VOFs and each tracks with the radio dials with 1Hz resolutions.
+In the packet captures values for the 2 VFOs can be found.  They swap places when you swap VFOs and each tracks with the radio dials with 1Hz resolutions.  They are LSB first so in little-endian format in 4 hex bytes, not in 5 or 6 BCD little-endian bytes as with CI-V. 
 
-On 2M band the values are exactly that of the dial.  On higher bands there is one offset assumed, then they also track to 1Hz.
+On 2M band the values are exactly that of the dial.  On higher bands there is one offset assumed, then they also track to 1Hz.   VFO update (tuning) messages appear to be 290 bytes long (total packet length).
 
 In CI-V speak the VFOA and VFOB maybe be termed the Selected and Unselected VFO.
 
@@ -8,7 +8,9 @@ More info.  I hooked up a headless RPi4B to the switch mirror port and used WiFi
  
 My first goal was to activate a GPIO pin upon TX and RX.  Saving the GPIO part for later, I am just working on correctly detecting the events of interest for now.   I have that working but there is more qualification needed.  For example several events issue 306 byte messages so some byte mapping is required.
  
-I created a 1-line tcpdump script to pipe into simple Python programs to further explore the IP messages.  The below script can be run on the command line and you will see the last line of the 306 byte long message.  Delete everything after the 306 to see the whole message.  Change the length from 306 to 290 or other lengths to see VFO events and more per the earlier emails.   
+I created a 1-line tcpdump script to pipe into simple Python programs to further explore the IP messages.  The below script can be run on the command line and you will see the last line of the 306 byte long message.  Delete everything after the 306 to see the whole message.  Change the length from 306 to 290 or other lengths to see VFO events and more per the earlier emails.  
+
+There are several TCP message sizes that contain the VFO values, so far it seems the selected VFO value is always at 0x00b8 and the unselected VFO is at 0x00c4 in each of these TCP port 50004 messages (this is relative to the start of the TCP payload data, not the total packet length which is 66 bytes longer).  I observed that when at least one of the VFOs is in CW mode, extra data is tacked onto the messages, probably for things like CW in sideband offsets and such.  Probably happens for other modes like DV as well.
  
 I called this script Cap905 (set it executable).  The script output is piped into Proc905.py.
  
@@ -77,3 +79,5 @@ On the exact 1Hz transition between bands the 290 byte message may not occur or 
 With this data I can add frequency bands to the Python script along with the existing PTT events.  Then add GPIO to do something with that data.
 
 If you swap VFOs the values swap positions in the 290 byte message.  Seems like many messages share the same base data like VFOs and mode, then tack on extras stuff at times.  
+
+As of 4 Feb 2025 I have replaced the scripts with a standalone Python program using scapy which is a Python extension of tcpdump and can use the same BPF packet filtering rules I used in the scripts.   I still use teh tcpdump command line at times to review the full traffic and learn more about the messages.  There are several print lines in the Python program TCP905.py that detail packet and payload lengths, do a hex dump, or show other extracted data.  I also have various BPF filter rules commented out to explore different size messages.
