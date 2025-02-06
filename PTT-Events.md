@@ -11,18 +11,18 @@ Here it is looking for port 50004 messages that are 306 bytes long and then filt
 
 ------------------
 
-These events generate 306 byte long messages. There may be more. I have not tried all the controls yet.
+These events generate 306 byte long messages. There may be more. I have not tried all the controls yet.   Many of the status bytes are in other packets waiting to be found.  And there is more than just PTT in the packets.  Some I found are listed below.
 
 ### PTT
 0x0123 (last byte)
 TX = 01
 RX = 00
  
-These status bytes are also in this packet.
+These status bytes are also in this packet ID 0x18
 
 ### RF Power
 0x0120 and 0x0049 - change with RF Power for a range of 00 to FF.  
-0x0044 changes with other values.  If TX Limit is hit then there are no 306 byte messages issued.  Did not check for other sizes yet.
+0x0044 changes with other values.  If TX Pwr Limit is hit then there are no 306 byte messages issued.  Did not check for other sizes yet.
  
 ### Compression
 0x0121 (and another byte) changes with Compression. This byte matches the displayed compression level on the screen. The other byte(s) do not.
