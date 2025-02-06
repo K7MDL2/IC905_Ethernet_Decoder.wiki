@@ -1,4 +1,4 @@
-PTT events are found in the last byte of 306byte long messages which are issued for PTT and a number of other controls like RF Power. I have listed some that I have found below.
+PTT events are found in the last byte of 306byte long messages which are issued for PTT and a number of other controls like RF Power. I have listed some that I have found below.  The Message ID is in Byte 1 and is 0xE8.  An Idle radio streams out 0x01 in the 2nd byte every second or so.  On every PTT transitions the 2nd byte flips to 0x00 for 1 message then back to 0x01 acting like a trigger event.  ID OxFC replaces the 0xE8 during transmission along with an occasional 0xF8. Depending on the mode and features like duplex, split, cross band split, FM, there are additional message types.  For example in FM you will get GPS data messages and also see GPS data tacked on to a normally short message.  See the
 
 I have a Pi4B connected to a mirrored port on a managed switch to read-only monitor the comms between the RF unit and controller.  I use the tcpdump command and alter the filters as needed.  
 
@@ -16,6 +16,8 @@ These events generate 306 byte long messages. There may be more. I have not trie
 TX = 01
 RX = 00
  
+These status bytes are also in this packet.
+
 ### RF Power
 0x0120 and 0x0049 - change with RF Power for a range of 00 to FF.  
 0x0044 changes with other values.  If TX Limit is hit then there are no 306 byte messages issued.  Did not check for other sizes yet.
