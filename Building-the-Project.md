@@ -19,7 +19,7 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
    
    I used the name 'venv' for the target virtual environment so that is what you will see in my example command lines.  With venv active, you will see (venv) in front of your command line prompts.  
 
-1. Libraries
+### Libraries
    
    You will need to install several required libraries
    - scapy.py
@@ -27,13 +27,13 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
    - RPi.GPIO
    - gpiozero
 
-1. Code editing
+### Code editing
 
    I used Geany but others will work.  Load TCP905v2.py into the editor to make any changes.  If no changes are needed you can skip this step.
 
-1. Run the program
+### Run the program
 
-   Assuming you are in the directory where you placed the program TCXP905v2.py,  on the venv command line run this
+1. Assuming you are in the directory where you placed the program TCXP905v2.py,  on the venv command line run this
 
        sudo /home/pi/venv/bin/python ./TCP905v2.py
 
