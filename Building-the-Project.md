@@ -25,7 +25,6 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
    - scapy.py
    - numpy
    - RPi.GPIO
-   - gpiozero
 
 ### Code editing
 
@@ -33,11 +32,11 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
 
 ### Run the program
 
-1. Assuming you are in the directory where you placed the program TCXP905v2.py,  on the venv command line run this
+1. Assuming you are in the directory where you placed the program TCXP905v2.py, on the venv command line run this
 
        sudo /home/pi/venv/bin/python ./TCP905v2.py
 
-   In my case I need to run elevated or I get a permission error.  I hope to remove that need in the future.  TO make things work right as sudo the full path is given to the venv version of Python vs. my normal version, whatever that may be.  Finally the './' in front of the TCP905v2.py says look in the current directory for TCP905v2.py
+   In my case I need to run elevated, or I get a permission error.  I hope to remove that need in the future.  TO make things work right as sudo the full path is given to the venv version of Python vs. my normal version, whatever that may be.  Finally the './' in front of the TCP905v2.py says look in the current directory for TCP905v2.py
 
 1. Configure for autostart
 
