@@ -36,49 +36,53 @@ When a band match is found, the offset value is added to the value received from
 
 The band and ptt values here are shown in binary format with each bit representing a mapping to 1 of the 6 GPIO pins for band and also for ptt.  The Most Significant Bit is on the left, the Least Significant Bit on the right side.  8 bits are shown but we are only using the lower 6 bits so the upper 2 bits will always be 0.   The actual GPIO pin assignments are in a 2nd table.
 
-The default configuration is 1 IO pin per band, both for band and ptt.  This is called a 1 of 6 pattern.  There is one and only 1 GPIO pin activated per band.   Here is the full table.
+The default configuration is 1 IO pin per band, both for band and ptt.  This is called a 1 of 6 pattern.  There is one and only 1 GPIO pin activated per band.   
+
+For BCD outputs the values will range from 0 to 5.  I have noted their values in the comment next to each value.
+
+Here is the full table.
 
     Freq_table = { '2M': {
                     'lower_edge':144000000,
                     'upper_edge':148000000,
                         'offset':0,
-                          'band':0b00000001,
-                           'ptt':0b00000001,
+                          'band':0b00000001, # BCD will be 0 (same as 0b00000000)
+                           'ptt':0b00000001, # BCD will be 1
                 },
                 '70cm': {
                     'lower_edge':231000000,
                     'upper_edge':251000000,
                         'offset':199000000,                  
-                          'band':0b00000010,
-                           'ptt':0b00000010,
+                          'band':0b00000010, # BCD will be 1 (same as 0b00000001)
+                           'ptt':0b00000010, # BCD will be 1
                 },
                 '23cm': {
                     'lower_edge':351000000,
                     'upper_edge':411000000,
                         'offset':889000000,
-                          'band':0b00000100,
-                           'ptt':0b00000100,
+                          'band':0b00000100,# BCD will be 2 (same as 0b00000010)
+                           'ptt':0b00000100,# BCD will be 1
                 },
                 '13cm': {
                     'lower_edge':562000000,
                     'upper_edge':712000000,
                         'offset':1738000000,
-                          'band':0b00001000,
-                           'ptt':0b00001000,
+                          'band':0b00001000,# BCD will be 3 (same as 0b00000011)
+                           'ptt':0b00001000,# BCD will be 1
                 },
                 '6cm': {
                     'lower_edge':963000000,
                     'upper_edge':1238000000,
                         'offset':4687000000,
-                          'band':0b00010000,
-                           'ptt':0b00010000,
+                          'band':0b00010000,# BCD will be 4  (same as 0b00000100)
+                           'ptt':0b00010000,# BCD will be 1
                 },
                 '3cm': {   # NOTE * for 10GHz these are only guesses until I connect my 10G transverter and test.
                     'lower_edge':2231000000,
                     'upper_edge':2251000000,
                         'offset':99989000000,
-                          'band':0b00100000,
-                           'ptt':0b00100000,
+                          'band':0b00100000,# BCD will be 5  (same as 0b00000101)
+                           'ptt':0b00100000,# BCD will be 1
                                #   76543210 <- bit position index.  Boits 6 and 7 will always be 0 and are ignored
                 }
             }
