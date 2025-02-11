@@ -152,6 +152,5 @@ ______________________________
 
 ### Configuring the program to run unattended
 
-In normal practice the decoder will be in a remote location with no screen or keyboard, perhaps no remote access at all depending on the network and Wi-Fi connections available (not).  We need to set the program to start automatically on CPU startup and to auto-restart if it unintentionally stops.
+In normal practice the decoder will be in a remote location with no screen or keyboard, perhaps no remote access at all depending on the network and Wi-Fi connections available (not).  We need to set the program to start automatically on CPU startup and to auto-restart if it unintentionally stops.   See the Wiki page https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Building-the-Project for more info.
 
-      Details coming
