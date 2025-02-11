@@ -11,203 +11,133 @@ The code today will support GPIO on the Raspberry PI 4B and 3B with 2 examples p
 The first step is to decide on what gear you will operate and if they will be buffered or not. Buffering usually inverts the logic which affects the configuration values choices.  Many relay or optocoupler modules can be directly driven by 3-5V IO signals.  We can then assign the equipment to IO pins.  The RPi has a good amount of free GPIO pins.
 
 __________________________
- 
-This part is being redesigned to support BCD and custom outputs patterns.  It will change soon
 
-## Assign GPIO pins to bands
+### Assign GPIO pins to bands
 
-This table is located in the top of the TCP905v2.py file and is populated with pin assignments for the Raspberry PI 4B.  I will soon test this on a Pi3B and update this if there are any changes needed.   Other model CPUs may require different pins, or you may have no IO pins at all and use serial output maybe.
+There are 2 tables with values you can customize to suit your particular needs.  
 
-The table has 2 "key:value" pairs for each of the 6 bands the 905 supports today.  One band_pin which will be activated when the associated band is active.  The ptt_pin associated with each band is activated when the radio is in transmit (PTT active) on a given band.  This is the PTT breakout feature.
+Freq_table:  
 
-To assign a GPIO pin simply change the band_pin or ptt_pin values for each of the 6 bands in this table or use my defaults.
+The Freq_table is located in the top of the TCP905v2.py file.
 
--------------------
-*** The comments below are in development and may change
-------------------------
-There are 2 configurations you can choose from.  Custom and BCD.   To choose the table set the variable io_output_plan  equal to "BCD" or "CUSTOM"
+It has 5 key:value pairs for each of the 6 bands.  When a radio frequency is received the table is searched using the lower and upper edge values to map it into a known band. Here is what 2M band looks like.
 
-    io_output_plan = "BCD"    # valid values are "BCD" or "CUSTOM"
+     Freq_table = { '2M': 
+                    {
+                      'lower_edge':144000000,
+                      'upper_edge':148000000,
+                          'offset':0,
+                            'band':0b00000001,  #  0x01 or decimal 1
+                             'ptt':0b00000001,
+                    },
+                    ...
 
-BCD is configured here for my Remote BCD Decoder board.  It uses the lower 3 bits (3 IO pins) for a number 0 to 5 representing bands 1-6 on the Remote board outputs.  It is a basic 3 of 8 decoder where the 0 input activate the 1 output.  Only 1 IO pin is used for PTT so hey all use the same pin and ptt value.
+When a band match is found, the offset value is added to the value received from the radio to get the dial frequency.
 
-     #  These band edge values are based on the radio message VFO
-     #    values which have no offset applied
-     #  We use this value then once we know the band we can add the
-     #    fixed offset and then display the actual dial frequency
-     #  The 10G band values in this table are just dummy values until
-     #    the 10G transverter is hooked up to observe the actual values
+The band and ptt values here are shown in binary format with each bit representing a mapping to 1 of the 6 GPIO pins for band and also for ptt.  The Most Significant Bit is on the left, the Least Significant Bit on the right side.  8 bits are shown but we are only using the lower 6 bits so the upper 2 bits will always be 0.   The actual GPIO pin assignments are in a 2nd table.
 
-     # BCD output config example - 3 wires for Band, 1 wire for PTT for Remote Decoder board
+The default configuration is 1 IO pin per band, both for band and ptt.  This is called a 1 of 6 pattern.  There is one and only 1 GPIO pin activated per band.   Here is the full table.
 
-     # 4 wires used 
-     Freq_table = { '2M': {
+    Freq_table = { '2M': {
                     'lower_edge':144000000,
                     'upper_edge':148000000,
                         'offset':0,
-                      'band_pin':26,
-                          'band':b'00000000',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                          'band':0b00000001,
+                           'ptt':0b00000001,
                 },
                 '70cm': {
                     'lower_edge':231000000,
                     'upper_edge':251000000,
-                        'offset':199000000,
-                      'band_pin':19,                       
-                          'band':b'00000001',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                        'offset':199000000,                  
+                          'band':0b00000010,
+                           'ptt':0b00000010,
                 },
                 '23cm': {
                     'lower_edge':351000000,
                     'upper_edge':411000000,
                         'offset':889000000,
-                      'band_pin':13,
-                          'band':b'00000010',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                          'band':0b00000100,
+                           'ptt':0b00000100,
                 },
                 '13cm': {
                     'lower_edge':562000000,
                     'upper_edge':712000000,
                         'offset':1738000000,
-                      'band_pin':6,
-                          'band':b'00000011',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                          'band':0b00001000,
+                           'ptt':0b00001000,
                 },
                 '6cm': {
                     'lower_edge':963000000,
                     'upper_edge':1238000000,
                         'offset':4687000000,
-                      'band_pin':5,
-                          'band':b'00000100',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                          'band':0b00010000,
+                           'ptt':0b00010000,
                 },
-                '3cm': {
+                '3cm': {   # NOTE * for 10GHz these are only guesses until I connect my 10G transverter and test.
                     'lower_edge':2231000000,
                     'upper_edge':2251000000,
                         'offset':99989000000,
-                      'band_pin':0,
-                          'band':b'00000101',
-                   'band_invert':False,
-                       'ptt_pin':21,
-                           'ptt':b'00000001',
-                    'ptt_invert':False,
+                          'band':0b00100000,
+                           'ptt':0b00100000,
+                               #   76543210 <- bit position index.  Boits 6 and 7 will always be 0 and are ignored
                 }
             }
 
-This is the Custom option. It is configured here to provide a 1 of 6 configuration.  You can customize the band or ptt output patterns to anything you need.
+For a custom pattern you put a '1' in the bit position matching the GPIO pin position you want activated. 10GHz is bit 5 (numbered 0 to 7 with 7 on the left) and 144Mhz is bit 0, the far right side bit. 
 
-     # Direct output config example with 12 GPIO pins used
-     Freq_table = { '2M': {
-                    'lower_edge':144000000,
-                    'upper_edge':148000000,
-                        'offset':0,
+My Remote BCD Decoder board uses 3 wire BCD with input values 0-5. 1 wire input is for PTT.  It is 1of 8 decoder. All inputs are buffered so when all 3 inputs lines are high (logic 1) the first band output is active.  The matching PTT output will be active when the PTT goes high (logic 1). The 905 USB Decoder inverts all of it outputs so this in effects cancels that inversion making inversion irrelevant when programming the USB Decoder outputs. The Pi outputs may or may not need inversion depending on what IO device you elect to use.
+________________________________
+
+IO_table: 
+
+The IO_table contains "key:value" pairs that assign a GPIO pin number for each of the 12 pins we need.  I have prepopulated the table but you can change them to any unused pin if needed.  The pin numbers I used apply to a Raspberry PI 4B.  I will soon test this on a Pi3B and update this if there are any changes needed.   Other model CPUs may require different pins, or you may have no IO pins at all and use serial output maybe (new code required).
+
+By default, I have one and only one GPIO pin activated per band.  The ptt IO pin associated with each band is activated only when the radio is in transmit (PTT active).  This is the PTT breakout feature.
+
+      IO_table = {     
+                 0x01 : {
                       'band_pin':26,
-                          'band':b'00000001',
                    'band_invert':False,
                        'ptt_pin':21,
-                           'ptt':b'00000001',
                     'ptt_invert':False,
-                },
-                '70cm': {
-                    'lower_edge':231000000,
-                    'upper_edge':251000000,
-                        'offset':199000000,
+                 },
+                 0x02 : {
                       'band_pin':19,                       
-                          'band':b'00100010',
                    'band_invert':False,
                        'ptt_pin':20,
-                           'ptt':b'00000010',
                     'ptt_invert':False,
-                },
-                '23cm': {
-                    'lower_edge':351000000,
-                    'upper_edge':411000000,
-                        'offset':889000000,
+                 },
+                 0x04 : {
                       'band_pin':13,
-                          'band':b'00000100',
                    'band_invert':False,
                        'ptt_pin':16,
-                           'ptt':b'00000100',
-                    'ptt_invert':False,
-                },
-                '13cm': {
-                    'lower_edge':562000000,
-                    'upper_edge':712000000,
-                        'offset':1738000000,
+                    'ptt_invert':True,
+                 },
+                 0x08 : {
                       'band_pin':6,
-                          'band':b'00001000',
                    'band_invert':False,
                        'ptt_pin':12,
-                           'ptt':b'00001000',
                     'ptt_invert':False,
-                },
-                '6cm': {
-                    'lower_edge':963000000,
-                    'upper_edge':1238000000,
-                        'offset':4687000000,
+                 },
+                 0x10: {
                       'band_pin':5,
-                          'band':b'00010000',
                    'band_invert':False,
                        'ptt_pin':1,
-                           'ptt':b'00010000',
                     'ptt_invert':False,
-                },
-                '3cm': {
-                    'lower_edge':2231000000,
-                    'upper_edge':2251000000,
-                        'offset':99989000000,
+                 },
+                 0x20 : {
                       'band_pin':0,
-                          'band':b'00100000',
                    'band_invert':False,
                        'ptt_pin':7,
-                           'ptt':b'00100000',
                     'ptt_invert':False,
                 }
             }
 
-For a custom pattern you put a '1' in the bit position matching the GPIO you want activated. 10GHz is bit 5 (numbered 0 to 7 with 7 on the left) and 144Mhz is bit 0, the far right side bit.   All other bits will be 0.
- 
-Consider logic inversion.  Buffering 'usually' inverts the signal.  If you buffer at the source and the destination then the inversions cancel out.  If all of your outputs are buffered (inverted), the pattern can be inverted to match. 
-For example: 'band' : b'00000101' would be flipped to 'band' : b'11111010'. 
+Logic inversion:
 
-Since inversion is common I have a feature to invert the values for you.  Set the 'band_invert' (or 'ptt_invert') value to True or False for each pin. (in development)
+Buffering 'usually' inverts the signal.  If you buffer at the source and the destination then the 3 inversions cancel out.  If all of your outputs are buffered (inverted) only once, the pattern can be inverted to match by making 000100 into 111011.  There is an easier way provided though.  Simply set the values for 'band_invert' or 'ptt_invert' to 'True' for each pin that is inverted.  This way you still set the active pin to 1 and idle pins to 0 in the Freq_table as before.  It also allows for a mix of inverted and not-inverted outputs.
 
-In the code below the table you find "class OutputHandler:".  This section of the code is called to operate any IO we have.   It uses the above key:value pairs for each band.   At startup we can specify the initial state, high or low as seen in the function below.  GPIO.setup has "initial=GPIO.LOW" specified.   It can be HIGH or LOW as you need.
-
-    #  __________________________________________________________________
-    #    
-    #  GPIO outputs for Band and PTT
-    #  __________________________________________________________________
-    #
-    
-    class OutputHandler:     
-    
-      def gpio_config(self):
-          GPIO.setmode(GPIO.BCM)
-          for __band_name in Freq_table:
-              # Found a band match, set io pins to output mode
-              GPIO.setup(Freq_table[__band_name]['band_pin'], GPIO.OUT, initial=GPIO.LOW) 
-              GPIO.setup(Freq_table[__band_name]['ptt_pin'],  GPIO.OUT, initial=GPIO.LOW)
-          print("GPIO pin mode setup complete")
-  
-To invert the pin logic state set band_invert and ptt_invert values to true or false as needed.  Each pin is independent of the others.  
-
-
+_____________________________
 
 ### Controlling 'PiHat' relay module
 
