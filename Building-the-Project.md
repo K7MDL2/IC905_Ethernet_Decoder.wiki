@@ -10,7 +10,7 @@ IO - You will use GPIO to operate relay or other devices.  I have 2 setups to ch
  - GPIO direct to a device.  I will use my Remote BCD Decoder board from my 905 USB band decoder project.  3 wires are BCD band info and 1 wire is PTT.  One wire for GND. The board requires 7-15V to operate. 
 
 ### Python 3.10 or higher
-I tested on 3.12.3 using the virtual dev environment.  This lets you use multiple versions of Python more easily.
+I tested on 3.12.3 using the virtual dev environment.  This lets you use multiple versions of Python more easily.   I later ran the finished program on a Pi 3B with Python 3.11 and no venv.
 
 1. Install Python.  Consult online articles how to do this.
 
