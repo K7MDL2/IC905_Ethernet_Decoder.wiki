@@ -35,4 +35,6 @@ These status bytes are also in this packet ID 0x18
 0x00FB is MSB for 4 bytes
 0x00FC is Mode 
  
+After this was written I have found bytes for Split/Duplex, Preamp, Attenuator, Mode, Filter, Datamode, an In-Menu flag, and identified message ID, Message ID attribute, spectrum messages and more. Many are now printed on the screen.  Importantly, some messages can change length, they can also change content. I have identified bytes to validate some key status packet content to week out the bad stuff for a now reliable monitoring o radio state.  That includes reading an init packet at radio startup.   If we startup up after the radio, we may not have frequency knowledge until a radio event causes a message to be sent.  Touching certain screen buttons, VFO knob, changing bands, many thigs cause a message to be sent and we can usually use that information.  We only really need frequency, POTT and split.
+
 Probably more...
