@@ -150,6 +150,8 @@ _____________________________
 
 ______________________________
 
-### Configuring the program to run on a Raspberry Pi computer automatically and unattended
+### Configuring the program to run unattended
+
+In normal practice the decoder will be in a remote location with no screen or keyboard, perhaps no remote access at all depending on the network and Wi-Fi connections available (not).  We need to set the program to start automatically on CPU startup and to auto-restart if it unintentionally stops.
 
       Details coming
