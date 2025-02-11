@@ -20,7 +20,7 @@ Freq_table:
 
 The Freq_table is located in the top of the TCP905v2.py file.
 
-It has 5 key:value pairs for each of the 6 bands.  When a radio frequency is received the table is searched using the lower and upper edge values to map it into a known band. Here is what 2M band looks like.
+It has 5 key:value pairs for each of the 6 bands.  When a radio frequency is received the table is searched using the lower and upper edge values to map it into a known band. Here is what the 2M band portion looks like.
 
      Freq_table = { '2M': 
                     {
@@ -36,9 +36,9 @@ When a band match is found, the offset value is added to the value received from
 
 The band and ptt values here are shown in binary format with each bit representing a mapping to 1 of the 6 GPIO pins for band and also for ptt.  The Most Significant Bit is on the left, the Least Significant Bit on the right side.  8 bits are shown but we are only using the lower 6 bits so the upper 2 bits will always be 0.   The actual GPIO pin assignments are in a 2nd table.
 
-The default configuration is 1 IO pin per band, both for band and ptt.  This is called a 1 of 6 pattern.  There is one and only 1 GPIO pin activated per band.   
+The default configuration is 1 IO pin per band, both for band and ptt.  This is called a 1 of 6 pattern.  There is 1 and only 1 GPIO pin activated per band in this config.   
 
-For BCD outputs the values will range from 0 to 5.  I have noted their values in the comment next to each value.
+For BCD outputs the values will range from 0 to 5.  I have noted their values in the comment next to each value.  BCD will have 0-3 pins active per band.  PTT only uses a single PTT GPIO output pin.
 
 Here is the full table.
 
@@ -148,10 +148,8 @@ _____________________________
        Details coming
 
 
-### Direct connection to a BCD band decoder board 
+______________________________
 
-   I have multiple Band Decoders of my own design here and most can use BCD input.  Several commercial decoders accept BCD as well.  In this example I will use my simple Remote BCD Decoder board from my 905 USB Band Decoder project.
+### Configuring the program to run on a Raspberry Pi computer automatically and unattended
 
-   4 GPIO pins are set up.  3 as BCD encoded lines to select 1 of 6 BAND outputs on a remote decoder board. 1 pin signals PTT.  The decoder will route the PTT signal to one of the outputs based on the BAND selected.
-
-        Details coming
+      Details coming
