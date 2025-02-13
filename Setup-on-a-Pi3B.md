@@ -93,6 +93,8 @@ In the ssh session, run these commands to update the OS and set up our working e
 
 The install script will download OS update, all required Python module dependencies, then copies a few files around to set up a systemd service to automatically start the program on bootup.  If the program fails, systemd will be automatically restarted within 2 seconds.   If you use git or manually update the program files, you can rerun the install script to stop and replace the service files and config.   If you need to reboot during the install process you can rerun the script to finish things off.   At the end of the script it will ask you to confirm to reboot.  Normally you say Y, but you can say No to poke around and check things out first.   
 
+You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  IF it is just the main program TCP905.v2.py, then you can manually copy it to /usr/local/bin/, not need to run the whole install script over again.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.  I expect most future changes will be limited to just the TCP905v2.py and a future config file.
+
 ### Operating the radio
 
 When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file /tmp/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f /tmp/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.  
