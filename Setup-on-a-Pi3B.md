@@ -1,14 +1,15 @@
-I did new install on a Pi 3B board following these steps.  They would be the same on a Pi4B. 
+I did new install on a Pi 3B board following these steps.  They would be the same on a Pi4B.  I created an installation script as well.  More on that below.
 
 Connect Pi ethernet cable to mirrored port on the IC-905 VLAN switch - see other Wiki pages about this part
 Optional - Connected a monitor and USB wireless keyboard to help watch setup and get my IP address.  You can get the addresses through other means such as your router's DHCP server listings.
 Connected 5V power to the micro-USB port
 
-On my PC 
-I downloaded and installed the Raspberry Pi imager tool from https://www.raspberrypi.com/software/
-Plugged in a 32GB micro SD card to the PC to write the OS image to.
+### On the PC 
 
-Run the Pi Imager tool.   Shown here with my  selections already made.
+I downloaded and installed the Raspberry Pi imager tool from https://www.raspberrypi.com/software/
+Plugged in a 32GB micro-SD card to the PC to write the OS image to.
+
+Run the Pi Imager tool.   Shown here with my selections already made.
 
 ![image](https://github.com/user-attachments/assets/cd3f27be-d072-4a35-9453-a58f26970fff)
 
@@ -50,9 +51,14 @@ You are now warned that the SD card you chose will be overwritten.  Make sure yo
 ![{ABEB96BD-B38B-4ACD-BC9C-1EBCA64E2EDA}](https://github.com/user-attachments/assets/669922a3-6a63-46d1-9cec-f4a816632b59)
 
 It then goes on with write and verify status display.
-After your SD card is prepared, insert it into the Pi micro SD card slot.  Note the gold contacts will face up toward the PC board.
-Turn on power to the Pi.  It should boot up after long scrolling setup messages are done.
-Using my USB keyboard I logged in and ran the 'ifconfig' command to get the IP addresses for LAN (eth0) and WiFi (wlan0)
+
+### On the Pi CPU - Getting initial access 
+
+After your SD card is prepared, insert it into the Pi micro-SD card slot.  Note the gold contacts will face up toward the PC board.   Turn on power to the Pi.  It should boot up after many pages of long scrolling setup messages are done.  There will be several reboots as it configures itself the first time.  After it is done reboots are < 30 seconds. 
+
+If you have a screen attached the IP address of the wired LAN will be displayed.  You should be able to use that address to log in via SSH if your LAN can see your house network.  If you do not have a screen you can also look in your router for the WiFi and wired address for this CPU.  
+
+I initially used a USB keyboard and I logged in and ran the 'ifconfig' command to get the IP addresses for LAN (eth0) and WiFi (wlan0).   
 
     ifconfig 
 
@@ -63,33 +69,41 @@ Using my USB keyboard I logged in and ran the 'ifconfig' command to get the IP a
 interface 'eth0' is the wired LAN and will only listen to the IC-905 control head to RF unit TCP-IP traffic.
 interface 'wlan0' is the WiFi connection we want to connect to the Pi remotely with next.  Write down that IP address.
 
-On a PC, open a terminal window and run ssh <wifi-ip-address-of-Pi3b>
-In the ssh session, run these commands to update the OS and set up our working environment
+On a PC, open a terminal window and run ssh <wifi-ip-address-of-Pi3b>.  The first time you connect by ssh you will get a warning prompt and where you can accept the RSA security key offered.  Say YES and it will be stored in the .ssh/known_hosts file.
 
-    sudo apt update
-    sudo apt upgrade
-    Python --version showed 3.11, > 3.10 so should be OK.
-    sudo apt install pip
-    sudo apt install python3-scapy
-    sudo apt install python3-numpy (was already there)
-    sudo apt install python3-RPi.GPIO
+If you are on windows you may need to download and install ssh.  Once installed open a Cmd (aka terminal) window and run ssh.  An example:
+
+  ssh k7mdl@192.168.2.xxx
+
+That is a ssh with a username:IP_address.   The username is what you configured when you ran the imaging tool.  I used k7mdl.  Preconfigured images usually use the username 'pi'.   I set up a desktop short cut to run ssh with that command line.
+
+### Installing the software
+
+There is now an installation script included in the GitHub repository.   You can download a zip file from GitHub to the Pi or transfer the unzipped files to the CPU via scp file transfer from your PC.  The easiest way is to install git and then do a one-line clone command.  It will also be easier to pull down future updates this way.
+
+I will use the GitHub clone approach here which assumes your Pi has internet access.
+
+In the ssh session, run these commands to update the OS and set up our working environment and then kick off the install script.
+
     sudo apt install git
     git clone https://github.com/K7MDL2/IC905_Ethernet_Decoder.git
-
-    [ To be inserted here - instructions to auto start the program to run attended with no user login required. ]
-
     cd IC905_Ethernet_Decoder
-    sudo python TCP905v2.py
+    chmod +x ./Decoder905_install.sh
+    ./Decoder905_install.sh
 
-You should see some initial GPIO pin init usage warnings
+The install script will download OS update, all required Python module dependencies, then copies a few files around to set up a systemd service to automatically start the program on bootup.  If the program fails, systemd will be automatically restarted within 2 seconds.   If you use git or manually update the program files, you can rerun the install script to stop and replace the service files and config.   If you need to reboot during the install process you can rerun the script to finish things off.   At the end of the script it will ask you to confirm to reboot.  Normally you say Y, but you can say No to poke around and check things out first.   
 
-![{EA07AD3B-230C-4ED9-A37C-5F2500A8ABF0}](https://github.com/user-attachments/assets/987bd150-537a-473e-8e86-23d627f1544a)
+### Operating the radio
 
-Operating the radio, changing bands and pressing PTT a few times, here is what my screen looks like.
+When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file /tmp/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f /tmp/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.  
+
+There is no need to view the output in normal use.  The output is not that much but to prevent filling up the SD card each time you start up the CPU it overwrites the log file.  If you want to preserve the log file maybe for troubleshooting, then you would need to copy the file periodically or else alter the file Decoder905.service to remove the output redirection, then run the install script to reinstall the new modified service.  A better way to troubleshoot is to disable the service and run the program manually.  When done enable the service again.
+
+Assuming our program is running and we are connected to the radio's ethernet properly, run the script view_log and then tune the VOF, change bands, and press PTT to see the events displayed.  Here is what my screen looks like:
 
 ![image](https://github.com/user-attachments/assets/4152bf6a-5b74-43a8-b9b3-495d514ccc7d)
 
-Press Ctl-C one or more times to exit the program.
+Press Ctl-C one or more times to exit the viewing script.
 
-Command history is saved so you can press the up cursor key to recall past comands.
+Command history is saved so you can press the up cursor key to recall past commands.
 
