@@ -100,39 +100,39 @@ By default, I have one and only one GPIO pin activated per band.  The ptt IO pin
 
       IO_table = {     
                  0x01 : {
-                      'band_pin':26,
-                   'band_invert':False,
-                       'ptt_pin':21,
+                      'band_pin':26,          # For 3-line BCD this is the A (lowest bit) line
+                   'band_invert':False,       # set invert as needed for each pin.  Usually set to True for relay modules
+                       'ptt_pin':21,          # For 3-line BCD this will be the single PTT out line
                     'ptt_invert':False,
                  },
                  0x02 : {
-                      'band_pin':19,                       
+                      'band_pin':19,          # For 3-line BCD this is the B (middle bit) line                    
                    'band_invert':False,
-                       'ptt_pin':20,
+                       'ptt_pin':20,          # For 3-line BCD set to 0
                     'ptt_invert':False,
                  },
                  0x04 : {
-                      'band_pin':13,
+                      'band_pin':13,          # For 3-line BCD this is the C (highest bit) line
                    'band_invert':False,
-                       'ptt_pin':16,
+                       'ptt_pin':16,          # For 3-line BCD set to 0
                     'ptt_invert':True,
                  },
                  0x08 : {
-                      'band_pin':6,
+                      'band_pin':6,           # For 3-line BCD set to 0
                    'band_invert':False,
-                       'ptt_pin':12,
+                       'ptt_pin':12,          # For 3-line BCD set to 0
                     'ptt_invert':False,
                  },
                  0x10: {
-                      'band_pin':5,
+                      'band_pin':5,           # For 3-line BCD set to 0
                    'band_invert':False,
-                       'ptt_pin':1,
+                       'ptt_pin':1,           # For 3-line BCD set to 0
                     'ptt_invert':False,
                  },
                  0x20 : {
-                      'band_pin':0,
+                      'band_pin':0,          # For 3-line BCD set to 0
                    'band_invert':False,
-                       'ptt_pin':7,
+                       'ptt_pin':7,          # For 3-line BCD set to 0
                     'ptt_invert':False,
                 }
             }
@@ -145,12 +145,19 @@ _____________________________
 
 ### Controlling 'PiHat' relay module
 
-       Details coming
-
+A module that plugs onto the Pi board is called a 'Pi Hat' module.  The relays modules I tried has optocouplers and required the band_invert and ptt_invert be set to True.  the config is nearly identical to the BCD config details in the comments in the above example depending on what you want to do with the relays.
 
 ______________________________
 
 ### Configuring the program to run unattended
 
-In normal practice the decoder will be in a remote location with no screen or keyboard, perhaps no remote access at all depending on the network and Wi-Fi connections available (not).  We need to set the program to start automatically on CPU startup and to auto-restart if it unintentionally stops.   See the Wiki page https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Building-the-Project for more info.
+In normal practice the decoder will be in a remote location with no screen or keyboard, perhaps no remote access at all depending on the network and Wi-Fi connections available (not).  We need to set the program to start automatically on CPU startup and to auto-restart if it unintentionally stops.   The Decoder905_install.sh script setup the program under systemd to accomplish this.  You can use systemctl and journalctl commands to see the status, history, and stop/start/disable/enable the service.  CPU reboots are noted in the service log.  It is good to review this history to make sure it is running OK and not restarting due to faults.  The program consumes very little CPU memory or processor time, it sits near idle between radio events.  TCP905v2 has a memory leak. V3 replaced the offending module and seems to work even better now.
+
+______________________________
+
+### Configuring the temperature sensor
+
+A DHT11 temperature and humidity sensor may be used to monitor external ambient temps.  This sensor data along with the CPU temp is appended to the existing printed event line which is stored in /tmp/Decoder905.log.
+
+To use the DHT11 sensor, wire it up 5V, GND and 1 GPIO pin on the Pi board.  I used pin 15 on a Pi 3B. The Decoder905_install.sh install script has a DHT11_PIN='15' variable setting at the top.  Change this number if you use a different pin.  Rerun the script to update the /boot/firmware/config.txt file so the OS can read the pin.  A reboot is required to take effect.
 
