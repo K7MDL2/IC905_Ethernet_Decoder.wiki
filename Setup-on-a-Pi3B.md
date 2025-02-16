@@ -90,7 +90,7 @@ In the ssh session, run these commands to update the OS and set up our working e
     cd IC905_Ethernet_Decoder
     chmod +x ./Decoder905_install.sh
 
-    An optional temp sensor (DHT11 is the first supported).  IT is assigned to GPIO pin 15.  If you need to change it edit the install script before running it.  You can edit the /boot/firmware/config.txt manually or later too.
+An optional temp sensor (DHT11 is the first supported).  It is assigned to GPIO pin 15.  If you need to change it edit the install script before running it.  You can edit the /boot/firmware/config.txt manually or later too.
 
     ./Decoder905_install.sh
 
