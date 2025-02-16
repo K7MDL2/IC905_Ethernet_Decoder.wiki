@@ -1,4 +1,4 @@
-I did new install on a Pi 3B board following these steps.  They would be the same on a Pi4B.  I created an installation script as well.  More on that below.
+I did new install on a Pi 3B board following these steps.  They would be the same on a Pi4B.  I created an installation script as well.  More on that below.  I suspect this will work on other models as long as the GPIO is compatible.
 
 Connect Pi ethernet cable to mirrored port on the IC-905 VLAN switch - see other Wiki pages about this part
 Optional - Connected a monitor and USB wireless keyboard to help watch setup and get my IP address.  You can get the addresses through other means such as your router's DHCP server listings.
@@ -89,19 +89,24 @@ In the ssh session, run these commands to update the OS and set up our working e
     git clone https://github.com/K7MDL2/IC905_Ethernet_Decoder.git
     cd IC905_Ethernet_Decoder
     chmod +x ./Decoder905_install.sh
+
+    An optional temp sensor (DHT11 is the first supported).  IT is assigned to GPIO pin 15.  If you need to change it edit the install script before running it.  You can edit the /boot/firmware/config.txt manually or later too.
+
     ./Decoder905_install.sh
 
-The install script will download OS update, all required Python module dependencies, then copies a few files around to set up a systemd service to automatically start the program on bootup.  If the program fails, systemd will be automatically restarted within 2 seconds.   If you use git or manually update the program files, you can rerun the install script to stop and replace the service files and config.   If you need to reboot during the install process you can rerun the script to finish things off.   At the end of the script it will ask you to confirm to reboot.  Normally you say Y, but you can say No to poke around and check things out first.   
+The install script will download OS update, all required Python module dependencies, edit the /boot/firmware/config.txt for temp sensor support, then copies a few files around to set up a systemd service to automatically start the program on bootup.  During operation if the program fails, systemd will automatically restart the program within 2 seconds.  If you use git or manually update the program files, you can rerun the install script to replace the service files and config and restart things.  You can rerun the script any time.   At the end of the script it will ask you to confirm to reboot.  Normally you say Yes, but you can say No to poke around and check things out first.   
 
-You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  IF it is just the main program TCP905.v2.py, then you can manually copy it to /usr/local/bin/, not need to run the whole install script over again.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.  I expect most future changes will be limited to just the TCP905v2.py and a future config file.
+You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  If it is just the main program TCP905.py, then you can manually copy it to /usr/local/bin/ and then reboot to use it or manually restart the service.  
+No need to run the whole install script over again.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.  I expect most future changes will be limited to just the TCP905.py and a future config file.
 
 ### Operating the radio
 
 When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file /tmp/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f /tmp/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.  
 
-There is no need to view the output in normal use.  The output is not that much but to prevent filling up the SD card each time you start up the CPU it overwrites the log file.  If you want to preserve the log file maybe for troubleshooting, then you would need to copy the file periodically or else alter the file Decoder905.service to remove the output redirection, then run the install script to reinstall the new modified service.  A better way to troubleshoot is to disable the service and run the program manually.  When done enable the service again.
+There is no need to view the output in normal use.  The output is a single test line created only by change events from the radio.  Things like turning the VFO, changing bands, filters, modes.  The rest of the time it sits idle looking for the next change message. 
+ While it is limited, to prevent filling up the SD card over a long time, each time you start up the CPU it overwrites the log file.  If you want to preserve the log file maybe for troubleshooting, or temperature history review, then you would need to copy the file periodically before restart the program.  A better way to troubleshoot in real time is to disable the service and run the program manually.  When done enable the service again.
 
-Assuming our program is running and we are connected to the radio's ethernet properly, run the script view_log and then tune the VOF, change bands, and press PTT to see the events displayed.  Here is what my screen looks like:
+Assuming our program is running and we are connected to the radio's ethernet properly, run the script view_log and then tune the VFO, change bands, and press PTT to see the events displayed.  Here is what my screen looks like:
 
 ![image](https://github.com/user-attachments/assets/4152bf6a-5b74-43a8-b9b3-495d514ccc7d)
 
