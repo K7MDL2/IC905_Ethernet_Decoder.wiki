@@ -96,8 +96,7 @@ An optional temp sensor (DHT11 is the first supported).  It is assigned to GPIO 
 
 The install script will download OS update, all required Python module dependencies, edit the /boot/firmware/config.txt for temp sensor support, then copies a few files around to set up a systemd service to automatically start the program on bootup.  During operation if the program fails, systemd will automatically restart the program within 2 seconds.  If you use git or manually update the program files, you can rerun the install script to replace the service files and config and restart things.  You can rerun the script any time.   At the end of the script it will ask you to confirm to reboot.  Normally you say Yes, but you can say No to poke around and check things out first.   
 
-You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  If it is just the main program TCP905.py, then you can manually copy it to /usr/local/bin/ and then reboot to use it or manually restart the service.  
-No need to run the whole install script over again.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.  I expect most future changes will be limited to just the TCP905.py and a future config file.
+You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  If you made customizations then back them up first.  I often rename the directory then start fresh with a new git clone. You can integrate your changes then.  A config file is in the works.   If only the main program TCP905.py is changed, then you can manually copy it to /usr/local/bin/ (set permissions to execute) and then reboot to use it, or manually restart the service.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.
 
 ### Operating the radio
 
