@@ -45,7 +45,7 @@ Since I am using the Lite OS which has no desktop I used the built-in editor 'na
 
 ### Installing the program
 
-See the Wiki Page   
+See the Wiki Page at https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B
 
 ### Running the program manually 
 
