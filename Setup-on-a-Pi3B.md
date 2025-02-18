@@ -98,14 +98,20 @@ The install script will download OS update, all required Python module dependenc
 
 You can run git pull command to sync your CPU with the GitHub files.  It will tell you what files have changed.  If you made customizations then back them up first.  I often rename the directory then start fresh with a new git clone. You can integrate your changes then.  A config file is in the works.   If only the main program TCP905.py is changed, then you can manually copy it to /usr/local/bin/ (set permissions to execute) and then reboot to use it, or manually restart the service.  It is best to see any release notes in case there are larger changes needed and how to accomplish them.
 
+### If you have run the install script on builds before 17 Feb 2025
+Initial scripts installed the program to run as a service under root user. With the 17 Feb 2025 updates it now runs under the accounts you installed with.  You should also use that account to make any changes.  The install script stores files in different locations than before.  You will need to do a manual one-time cleanup before you install wit the new script or you will likely have 2 copies of the program running.  The cleanup steps re documented here:
+
+    https://github.com/K7MDL2/IC905_Ethernet_Decoder/issues/10#issuecomment-2664464030
+
 ### Operating the radio
 
-When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file /tmp/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f /tmp/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.  
+When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file ~/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f ~/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.
 
-There is no need to view the output in normal use.  The output is a single test line created only by change events from the radio.  Things like turning the VFO, changing bands, filters, modes.  The rest of the time it sits idle looking for the next change message. 
- While it is limited, to prevent filling up the SD card over a long time, each time you start up the CPU it overwrites the log file.  If you want to preserve the log file maybe for troubleshooting, or temperature history review, then you would need to copy the file periodically before restart the program.  A better way to troubleshoot in real time is to disable the service and run the program manually.  When done enable the service again.
+There is no need to view the output in normal use.  The program will run unattended in the background with low CPU usage.  The displayed output is a single text line created only by change events from the radio or time-stamped periodic temperature and humidity readings.  Things like turning the VFO, changing bands, filters, modes.  The rest of the time it sits idle looking for the next change message.   Temperature also is written to ~/Temperatures log with time stamps so you can monitor ambient and CPU temps 24/7.
 
-Assuming our program is running and we are connected to the radio's ethernet properly, run the script view_log and then tune the VFO, change bands, and press PTT to see the events displayed.  Here is what my screen looks like:
+The log file is appended so it will grow over time but slowly since it is an event log and temp data is periodic and can be configured for minutes or hours.
+
+Assuming our program is running and we are connected to the radio's ethernet properly, run the script view_log (it is in the path) and then tune the VFO, change bands, and press PTT to see the events displayed.  Here is what my screen looks like:
 
 ![image](https://github.com/user-attachments/assets/4152bf6a-5b74-43a8-b9b3-495d514ccc7d)
 
