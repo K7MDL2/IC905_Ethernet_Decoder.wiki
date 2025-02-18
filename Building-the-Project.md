@@ -34,29 +34,38 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
 
 ### Libraries
    
-   You will need to install several required libraries
-   - scapy.py
-   - numpy
-   - RPi.GPIO
+   You will need to install these external required libraries
+   - tcpdump
+   - python3-numpy
+   - python3-rpi.gpio
 
 ### Code editing
 
-   I used Geany but others will work.  Load TCP905v2.py into the editor to make any changes.  If no changes are needed you can skip this step.
+Since I am using the Lite OS which has no desktop I used the built-in editor 'nano' but others will work.  
 
-### Run the program
+### Installing the program
 
-1. Assuming you are in the directory where you placed the program TCXP905v2.py, on the venv command line run this
+See the Wiki Page   
 
-       sudo /home/pi/venv/bin/python ./TCP905v2.py
+### Running the program manually 
 
-   In my case I need to run elevated, or I get a permission error.  I hope to remove that need in the future.  TO make things work right as sudo the full path is given to the venv version of Python vs. my normal version, whatever that may be.  Finally the './' in front of the TCP905v2.py says look in the current directory for TCP905v2.py
+Normally the program is started automatically in the background as a service.  To manually run it you first need to stop the service
 
-1. Configure for autostart
-
-   Assuming you are installing this on a PI to be a dedicated band decoder then follow these steps
-
-       Coming soon...
+    systemctl --user stop Decoder905.service
   
+
+With the service shut down you can make code or config edits and test run the program manually.   Assuming you are inteh directory where your edited program lives run
+
+    ./TCP905.py
+
+Hit Ctl-C to quit.
+
+If you want to retain the changes you made you can copy the program to /usr/local/bin and restart the service.  Or rerun the install script.  The modified program must be in the same folder with the install files and script.
+   
+
+### Configure for autostart
+
+ 
    
 
 
