@@ -63,10 +63,10 @@ Hit Ctl-C to quit.
 If you want to retain the changes you made you can copy the program to /usr/local/bin and restart the service.  Or rerun the install script.  The modified program must be in the same folder with the install files and script.
    
 
-### Configure for autostart
+### Configure for auto-start
 
- 
-   
+The install script takes care of the auto-start configuration.  See this Wiki page for details
 
+    https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B
 
 
