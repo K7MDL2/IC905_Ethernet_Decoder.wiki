@@ -119,3 +119,12 @@ Press Ctl-C one or more times to exit the viewing script.
 
 Command history is saved so you can press the up cursor key to recall past commands.
 
+### Fan and sensor wiring
+
+If you use a DHT11 o compatible sensor the connections using standard pin header parts are not secure.  Same for a fan if you have one.  My heat sink and fan is a 2 wire on/off affair, not PWM.   I wanted it to switch on and off with temperature which the OS supports.  I used a piece of perf board and 2 JST connectors, fan and sensor with a transistor, resistor, and diode.  It plugs directly onto the IO header.   I soldered JST plug side pins directly on the sensor pins so it plugs straight into the socket.  The diode goes across the fan socket pins (cathode to 5V) and the resistor goes between the base of the PN2222A and GPIO pin 14.  The sensor is using GPIO 15.  The relay board using other nearby GPIO pins.
+
+![20250218_145955](https://github.com/user-attachments/assets/c5c6e636-d2c7-46fb-a767-111461200708)
+
+![20250218_150015](https://github.com/user-attachments/assets/b32e8f2d-be1f-43f8-ad8e-2542f31cf84a)
+
+If the sensor is influenced too much by the CPU heat then I can easily use a extension cable and use VHB tape to stick it somewhere else.
