@@ -141,6 +141,10 @@ Logic inversion:
 
 Buffering 'usually' inverts the signal.  If you buffer at the source and the destination then the 3 inversions cancel out.  If all of your outputs are buffered (inverted) only once, the pattern can be inverted to match by making 000100 into 111011.  There is an easier way provided though.  Simply set the values for 'band_invert' or 'ptt_invert' to 'True' for each pin that is inverted.  This way you still set the active pin to 1 and idle pins to 0 in the Freq_table as before.  It also allows for a mix of inverted and not-inverted outputs.
 
+See this Wiki page for an full example of the config file
+
+https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/The-Config-File
+
 _____________________________
 
 ### Controlling 'PiHat' relay module
