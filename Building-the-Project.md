@@ -4,22 +4,28 @@ There are a few prerequisites that need taken care of for your build environment
 
 Network - a more detailed Wiki page will be created later
 
-I used a TP-Link TL-SG116E (or TL-SG108E) managed switch in the house.  The IC-905 control head plugs into this.  The cable running out towards the RF unit also plugs in.  These 2 ports are set up in an isolated VLAN.  Port Mirroring enabled on a 3rd switch port where our PC or Pi CPU will plug in to read-only monitor the radio IP traffic.  Enable mirroring on one of the 2 radio ports, I used both directions (ingress and egress, aka bidirectional).
+I used a TP-Link TL-SG116E (or TL-SG108E) managed switch in the house.  The house network and IC-905 control head plug into this switch.  The radio is on a separate VLAN to isolate the traffic from the house traffic.
 
-The RF Unit requires a POE++ connection at 70W or more for power.  The ethernet cable running out to the RF unit from the house needs to plug into a POE++ inserter, 90W recommended.  I connect the house cable to an 8-port managed switch where I have a VLAN setup as well.  This is an extension of the house VLAN.  The non-VLAN ports connect the house to my other unrelated ethernet connected equipment outside.  A POE++ output port in the VLAN runs out to the RF Unit.   If the 905 is the only equipment on the outside cable then you can leave off the remote switch.   
+A TL-SG105E managed switch is located outside in a cabinet along with 12V and 28V power, a 5 band transverter, VHF amps, and a band decoder connected to ethernet that also monitors RF Power and SWR, 12 and 28V and temperature.  The radio ports are in a separate VLAN at this end also.  Port Mirroring is enabled on my port #5 where my Pi CPU plugs in to read-only monitor the radio TCP traffic.  Enable mirroring on the radio port, I used both directions (ingress and egress, aka bidirectional).
+
+A single outdoor rated CAT 6E or Cat 7 cable connects the 2 switches.  This is also known as a trunk cable.  Multiple VLANs run across this trunk.
+
+A CAT7 cable runs from the cabinet switch to a POE++ inserter and on out to the RF unit on a rotating mast. 
+
+The RF Unit requires a POE++ connection at 70W or more for power.  The ethernet cable running out to the RF unit from the house via the cabinet switch needs to plug into a POE++ inserter, 90W recommended. 
 
 CPU
 
-I used a Pi4B for dev but plan to run it on a Pi3B.  I use the built-in RealVNCserver to access the headless Pi board desktop remotely using the RealVNCViewer app on my Windows machine.  You can use a local screen and keyboard to get started but eventually this will get installed in a box possibly on or near your RF Unit which could be on a tower or in a tree for some of us who live in a HOA restricted world.  There are other remote access methods that will work as well. The status output is simple 1 line text.  For the installed band decoder I plan to just use SSH and command line.
+For Dev I used a Pi4B with the Desktop OS.  I used the built-in RealVNCserver to access the headless Pi board desktop remotely using the RealVNCViewer app on my Windows machine.  You can use a local screen and keyboard to get started but eventually this will get installed in a box possibly on or near your RF Unit which could be on a tower or in a tree for some of us who live in a HOA restricted world.  There are other remote access methods that will work as well. The status output is simple 1 line text.  For the installed band decoder I use a Pi3B with the OS Lite version (no desktop) and use SSH on a command line terminal.  I also use FileZilla for syncing files between the PC and remote Pi.
   
 IO - You will use GPIO to operate relay or other devices.  I describe 2 scenarios:
 
- - Relays, in my case 3 relays on a "Pi Hat" board plugged onto the RPi board.
- - GPIO direct to a device.  I will use my Remote BCD Decoder board from my 905 USB band decoder project.  3 wires are BCD band info and 1 wire is PTT.  One wire for GND. The board requires 7-15V to operate. 
+ - Relays, in my case 4 relays on a "Pi Hat" board plugged onto the RPi board.
+ - GPIO direct to a device.  I would use my Remote BCD Decoder board from my 905 USB band decoder project.  3 wires are BCD band info and 1 wire is PTT.  One wire for GND. The board requires 7-15V to operate. 
 
-See this page for a Steb-by-step instruction to install and run on aPi 3B CPU
+See this page for a Steb-by-step instruction to install and run on a Pi 3B CPU
 
-https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B
+    https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B
 
 
 ### Python 3.10 or higher
@@ -37,11 +43,11 @@ I tested on 3.12.3 using the virtual dev environment.  This lets you use multipl
    You will need to install these external required libraries
    - tcpdump
    - python3-numpy
-   - python3-rpi.gpio
+   - python3-rpi.gpio (this will change for the Pi 5 support, probably rpio-lgpio library))
 
 ### Code editing
 
-Since I am using the Lite OS which has no desktop I used the built-in editor 'nano' but others will work.  
+Since I am using the Lite OS which has no desktop, I used the built-in editor 'nano' but others will work.  
 
 ### Installing the program
 
