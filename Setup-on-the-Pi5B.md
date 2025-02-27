@@ -7,7 +7,7 @@ The install script checks the model number (cat /proc/device-tree/model) and if 
 
 I have 4 relays on a PI HAT to control a coax switch for 3 bands. I use the 4th relay to switch 28V power to the POE++ inserter so I can remotely power cycle the RF unit.  I put a line 
 
-    'gpio=16=op,dh'
+    gpio=16=op,dh
 
 into the /boot/firmware/config.txt to turn on the 28V when Pi boots up.  I can then manually use the following 2 commands to control the power.   
     
