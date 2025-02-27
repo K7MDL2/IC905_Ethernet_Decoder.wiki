@@ -10,3 +10,13 @@ I have 4 relays on a PI HAT to control a coax switch for 3 bands. I use the 4th 
     pinctrl set 16 op dl
 
 I find this sometimes helps when the controller has trouble connecting with the RF Unit after a disconnect.
+
+Here is what my assembly looks like
+
+![20250226_185834](https://github.com/user-attachments/assets/7edf78a2-b871-4082-ad2b-b41116220115)
+
+![20250226_185858](https://github.com/user-attachments/assets/8a60b02e-4d9a-4c81-97f9-b609e83d361d)
+
+![20250226_190148](https://github.com/user-attachments/assets/be288286-3d33-4a0e-952f-56c52a5161ab)
+
+![20250226_190209](https://github.com/user-attachments/assets/f6d56f52-b10a-4783-a3bb-ba6d2fefe5f9)
