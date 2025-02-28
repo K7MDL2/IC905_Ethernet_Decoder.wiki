@@ -54,7 +54,7 @@ Port Mirroring
 * Port 1 on each switch is the inter-switch trunk line.  The house traffic and radio VLAN traffic both travel over this line connecting the switches.   The radio [packets are tagged (802.1Q VLAN tagging) and routed to only ports 2 and 3 on each switch.
 * Port 2 on the house switch is the IC-905 controller to RF Unit connection.
 * Port 2 on the remote switch is the IC-905 RF Unit connection.
-* Port 3 on each switch is in the same VLAN as Port 2 to permit connecting a network monitor directly in.  In practice I do not use it since port mirroring works well.
+* Port 3 on each switch is in the same VLAN as Port 2 to permit connecting a network monitor directly in.  In practice I do not use it since port mirroring works well. It does allow easy recabling so that the controller and RF unit plug into just 1 switch instead of 2 which might be a bench test scenario.
 * Port 4 on the house side switch is the house traffic (connect to my router and other switches)
 * Port 4 on the remote side switch is my VHF band decoder and power monitor.  Can free up Port 3 if another port is needed.
 * Port 16 on the house switch and port 5 on the remote switch - The last port on each switch is set to mirror port 2.   It gets normal house network traffic. Via port mirroring it also gets all (read-only) traffic from port 2 (the radio) of each switch.  The controller's LAN port connection is on the house network which can be on ports 4-15 if this your main switch or on the house main switch/router. I will likely replace the main house 16 port switch with the SG-116E switch, no need for 2 16 port switches in the same room.
