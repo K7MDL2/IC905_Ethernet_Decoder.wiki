@@ -40,11 +40,11 @@ The 5-port switch config
 
 VLAN
 
-![image](https://github.com/user-attachments/assets/65148133-6e42-45a0-b905-58867db45976)
+![image](https://github.com/user-attachments/assets/d931969e-7ad8-429f-a496-696cdb25d012)
 
 PVID
 
-![image](https://github.com/user-attachments/assets/e9caf6fb-6f7f-4c73-8abf-6b3c5f56313d)
+![image](https://github.com/user-attachments/assets/8dece239-96eb-4849-b133-57dd000f8b02)
 
 Port Mirroring
 
