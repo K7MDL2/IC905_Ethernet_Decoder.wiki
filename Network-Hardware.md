@@ -5,7 +5,10 @@ TP-Link TL-SG116E 16-port managed switch in the house
 TP-Link TL-SG105E 5-port managed switch in the outside equipment cabinet near my antennas 100+ cable feet away formmy shack.  The RF unit is another 50 cable feet away.
 
 ### POE++ Inserter
-Industrial PoE++ Gigabit Injector 12-48VDC Input - Din Rail/Wall Mount,IEEE 802.3 95W  https://www.amazon.com/dp/B0DHVJ9SNP
+Industrial PoE++ Gigabit Injector 12-48VDC Input - Din Rail/Wall Mount,IEEE 802.3 95W  
+
+https://www.amazon.com/dp/B0DHVJ9SNP
+
 This item is sold under many labels and prices - shop around
 This is LTPOE++ Type 3 compatible, power on all 4 wire pairs.  I run it with 28V.  It is not stable at 12.0V, it needs closer to 14V minimum.  Higher voltage is also less current draw.
 
