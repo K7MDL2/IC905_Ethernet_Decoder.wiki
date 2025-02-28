@@ -1,8 +1,8 @@
 This describes what networking hardware I used in my testing and field install
 
 ### Network Switches
-TP-Link TL-SG116E 16 port managed switch in the house
-TP-Link TL-SG105E 5-port managed switch in the outside equipment cabinet near my antennas (RF unit is another 50 cable feet away)
+TP-Link TL-SG116E 16-port managed switch in the house
+TP-Link TL-SG105E 5-port managed switch in the outside equipment cabinet near my antennas 100+ cable feet away formmy shack.  The RF unit is another 50 cable feet away.
 
 ### POE++ Inserter
 Industrial PoE++ Gigabit Injector 12-48VDC Input - Din Rail/Wall Mount,IEEE 802.3 95W  https://www.amazon.com/dp/B0DHVJ9SNP
