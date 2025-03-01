@@ -1,7 +1,7 @@
 The installation process is the same as the Pi 3B.  Follow that Wiki for step-by-step instructions.
-https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B
+https://github.com/K7MDL2/IC905_Ethernet_Decoder/wiki/Setup-on-a-Pi3B.  After it was running on the SD card image, I used the Rpi image utility to image an attached NVMe SSD then changed the boot order.  The boot/firmware/config.txt and rpi-eeprom need changes for this to boot and is well documented online.
 
-The only difference so far is that the Pi 5 is using rpi-lgpio library instead of the rpi.gpio library.  They are used the same way, you just install the appropriate library for the model Pi board you are using.
+Once the OS is installed the only difference so far is that the Pi 5 is using rpi-lgpio library instead of the rpi.gpio library.  They are used the same way inside the program, you just install the appropriate library for the model Pi board you are using.
 
 The install script checks the model number (cat /proc/device-tree/model) and if it is '5' then it installs rpi-lgpio instead of the other library.
 
