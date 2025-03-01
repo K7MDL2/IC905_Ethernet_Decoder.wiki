@@ -2,6 +2,8 @@ There is now a configuration file to specify GPIO pins and patterns, DHT11 senso
 
 The config file is a plain text file located in user's home directory.   If this file is not found, or is missing any parameters, programmed default values will be used.  At program startup, the config file is read, parsed, and valid values are used to overwrite default values.  IO pins are then initialized, and the program starts processing messages.
 
+After editing ~/Decoder905.config, I suggest you make a backup of the file.   Each time you get an update from GitHub and run the install script, this file will be overwritten.  You can prevent this in various ways, one is by making it read-only.  This will however cause an error when the install script is run.  The new file may have additional parameters needed by the new program version so you should look at what has changed.
+
 Comments may be used, they must be on a line of their own and start with # in the first column
 
 Here is an example of the Decoder905.config as of 24 Feb 2025:
