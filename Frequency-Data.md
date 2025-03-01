@@ -1,3 +1,6 @@
+Note: (1 March 2025) More information on packet contents, sizes, and message IDs have been found since this was written.  The TCP905.py program is the authorative source now, this page is out of date but still useful to understand how some of this works.
+____________________________
+
 In the packet captures values for the 2 VFOs can be found.  They swap places when you swap VFOs and each tracks with the radio dials with 1Hz resolutions.  They are LSB first so in little-endian format in 4 hex bytes, not in 5 or 6 BCD little-endian bytes as with CI-V. 
 
 On 2M band the values are exactly that of the dial.  On higher bands there is one offset assumed, then they also track to 1Hz.   VFO update (tuning) messages appear to be 290 bytes long (total packet length).
@@ -37,14 +40,14 @@ VFOA (or maybe selected VFO)
 VFOB (or unselected VFO maybe)
 0x00FB is MSB for 4 bytes
 0x00FC is Mode 
- 
-Probably more...
+
+There are more such as time synch, mode, split, preamp, attenuator, data mode.  See the TCP905.py program.
 
 For a band decoder what we care about the most is frequency and PTT.  The PTT value seems pretty reliable.  The frequency byte positions seem reliable even if it does not make sense for their values, as long as it is consistent then we know when we see certain value ranges it must be XX band.
 
 ---------------------------------
 
-Here are packet capture data for the VFO at the band edges to determine the range for each band we need to look for.
+Here is some packet capture data for the VFO at the band edges to determine the range for each band we need to look for.
 
     144,000,000  =  8061 ca49 if tuning up form 5950.0Mhz
     144,000,000  =  0044 9508 =>144,000,000
@@ -83,4 +86,6 @@ With this data I can add frequency bands to the Python script along with the exi
 
 If you swap VFOs the values swap positions in the 290 byte message.  Seems like many messages share the same base data like VFOs and mode, then tack on extras stuff at times.  If the selected VFO is in FM with duplex enabled then the unselected VFO will be the RX +/- the duplex offset, not the VFOB frequency.
 
-As of 4 Feb 2025 I have replaced the scripts with a standalone Python program using scapy which is a Python extension of tcpdump and can use the same BPF packet filtering rules I used in the scripts.   I still use teh tcpdump command line at times to review the full traffic and learn more about the messages.  There are several print lines in the Python program TCP905.py that detail packet and payload lengths, do a hex dump, or show other extracted data.  I also have various BPF filter rules commented out to explore different size messages.
+As of 4 Feb 2025 I have replaced the scripts with a standalone Python program using scapy which is a Python extension of tcpdump and can use the same BPF packet filtering rules I used in the scripts.   I still use the tcpdump command line at times to review the full traffic and learn more about the messages.  There are several print lines in the Python program TCP905.py that detail packet and payload lengths, do a hex dump, or show other extracted data.  I also have various BPF filter rules commented out to explore different size messages.
+
+Later in February 2025 scapy was replaced with tcpdump due to memory leak issues in scapy. Performance also improved.  Further, I have determined some packets can be different lengths, have message IDs, and may occur on some bands and mode combos and not others.   The current TCP905.py program accounts for all of this.
