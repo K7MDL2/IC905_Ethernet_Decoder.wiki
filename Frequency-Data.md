@@ -72,7 +72,10 @@ Here are packet capture data for the VFO at the band edges to determine the rang
 
     5925,000,000  =  0044 9508 if tuning down 1Hz from 144.000Mhz
 
-I do not have the 10G Xvtr hooked up.
+I did not have the 10G Xvtr hooked up when the above was determined.  I have since tested 10G. 
+
+    1389000000  = 10.0GHz   = offset is 8611000000MHz
+    1889000000  = 10.5GHz  
 
 On the exact 1Hz transition between bands the 290 byte message may not occur or can still have an old number.  There may be another message that overrides it, I was not looking at all possible messages this time. 
 
