@@ -158,3 +158,5 @@ Check it is setup by looking for a positive value in the last column for the roo
     PARTUUID=3ca14958-02  /               ext4    defaults,noatime  0       1
     # a swapfile is not a swap partition, no line here
     #   use  dphys-swapfile swap[on|off]  for that
+
+Doing this may cause the boot time to be longer but you are likely to catch SD card errors sooner and hopefully repair them vs losing the whole card.   Looking at my journal log file the fsck process was less than 1 second. The Lite OS version does not have that many total files.
