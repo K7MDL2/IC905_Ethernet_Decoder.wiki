@@ -146,7 +146,7 @@ Here is the message list as of 7 Feb 2025.  This is pretty complete and straight
             case 0xa400: self.unhandled(),  # 0xa4 00 - 172 bytes shows in DV/FM mode. Looks like GPS data.  Codl just be gps mixed in
             case 0xa401: self.unhandled(),  # 0xa4 01 - 428 bytes shows in DV/FM mode. All 0s 
             case 0xa406: self.unhandled(),  # 0xa4 06 - 1448 bytes go in 2M at radio startup - first message maybe has startup stuff we need
-            case 0xa800: self.unhandled(),  # 0xa8 00 - 176 bytes 2.4G all zeros no signal
+            case 0xa800: self.time_sync(),  # 0xa8 00 - 176 bytes Date and time from the GPS.
             case 0xa801: self.unhandled(),  # 0xa8 01 - 488 and 432 bytes shows in DV/FM when ref level raised and APRS signal and on 2.4G
             case 0xa802: self.unhandled(),  # 0xa8 02 - 688 and 432 bytes shows in DV/FM when ref level r
             case 0xa803: self.frequency(),  # 0xa8 03 - 944 bytes shows in FM afer a radio restart  3rd startup message
