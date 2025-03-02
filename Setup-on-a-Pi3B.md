@@ -119,7 +119,7 @@ Press Ctl-C one or more times to exit the viewing script.
 
 Command history is saved so you can press the up cursor key to recall past commands.
 
-### Fan and sensor wiring
+### Optional Fan and sensor wiring
 
 If you use a DHT11 or compatible sensor, the connections using standard pin header parts are not secure.  Same for a fan if you have one.  My heat sink and fan is a 2 wire on/off affair, not PWM.   I wanted it to switch on and off with temperature which the OS supports.  I used a piece of perf board and 2 JST connectors, fan and sensor with a transistor, resistor, and diode.  It plugs directly onto the IO header.   I soldered JST plug side pins directly on the sensor pins so it plugs straight into the socket.  The diode goes across the fan socket pins (cathode to 5V) and the resistor goes between the base of the PN2222A and GPIO pin 14.  The sensor is using GPIO 15.  The relay board using other nearby GPIO pins.
 
@@ -134,3 +134,27 @@ To set up the OS to control temperature with a 5C hysteresis, add this line to t
     dtoverlay=gpio-fan,gpiopin=14,temp=56000
 
 The 56000 is 56000 milliCelsius or 56C.  Turns on at 56, off at 51.  Set it to your preference.
+
+### SD card file system check (optional)
+
+On my Pi3B with SD card I set it to do a file system check each boot.   There are other step that can be taken to reduce SD card writes and prolong SD card life such as send log file to a RAM disk, optionally periodically write them to the SD card and limit file sizes.  There is a way to setup a read-only file system.  For a dedicated band decoder our needs are small so I plan to check these larger options out later.  For now the fsck.
+
+Get the device you are running on with this command and note the device returned.  /dev/mmcblk0p2 in my case.
+
+    k7mdl@Decoder905A:~ $ mount | grep "on / "
+    /dev/mmcblk0p2 on / type ext4 (rw,noatime)
+
+Then set it to be checked on boot
+
+    k7mdl@Decoder905A:~ $ sudo tune2fs -c 1 /dev/mmcblk0p2
+    tune2fs 1.47.0 (5-Feb-2023)
+    Setting maximal mount count to 1
+
+Check it is setup by looking for a positive value in the last column for the root (/) partition.  '1' in this case.
+
+    k7mdl@Decoder905A:~ $ cat /etc/fstab
+    proc            /proc           proc    defaults          0       0
+    PARTUUID=3ca14958-01  /boot/firmware  vfat    defaults          0       2
+    PARTUUID=3ca14958-02  /               ext4    defaults,noatime  0       1
+    # a swapfile is not a swap partition, no line here
+    #   use  dphys-swapfile swap[on|off]  for that
