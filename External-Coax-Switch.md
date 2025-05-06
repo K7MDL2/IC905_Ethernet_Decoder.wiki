@@ -14,3 +14,4 @@ Finally 2 holes are drilled in the box and a piece of aluminum angle stock is dr
 
 ![20250505_185148](https://github.com/user-attachments/assets/5d35c1b4-1c46-4983-8602-1d21b1cf5ba2)
 
+Sharp eyes may note the first picture had a 3-pin panel mount connector.  That was a placeholder until the same-size 7-pin version arrived.
