@@ -103,6 +103,30 @@ Initial scripts installed the program to run as a service under root user. With 
 
     https://github.com/K7MDL2/IC905_Ethernet_Decoder/issues/10#issuecomment-2664464030
 
+### Add yourself to the gpio group
+
+Use the command below to add yourself to the gpio permissions group.   $USER is the account yuo are running the program in.  The program is installed to run as a service under the user's account.
+
+    sudo usermod -a -G gpio $USER 
+    sudo reboot
+    
+On bootup check things out. 
+
+Check your gpio permissions with  
+   
+    ls -l /dev/gpiomem
+
+If not correct you cabn change them
+    
+    sudo chown root:gpio /dev/gpiomem
+    sudo chmod g+rw /dev/gpiomem
+
+Check the service started OK with these 
+
+    systemctl --user status  Decoder905.service 
+    journalctl --user -u Decoder905.service
+
+
 ### Operating the radio
 
 When you reboot and log back in, the Decoder program should now be running as a service in the background and normal program screen output is redirected to a log file ~/Decoder905.log.  There is a small script file, view_log, that lets you watch the output in real time.  It is simply a 'tail -f ~/Decoder905.log' command.  I removed buffered print output in the Python program so the output is real time.
