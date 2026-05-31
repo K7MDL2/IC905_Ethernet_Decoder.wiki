@@ -1,3 +1,5 @@
+Update May 30, 2026 to Rev 3.1 adding ptt_delay (per band) to config file, helps with amps and LNA switching.  Default is 30msec.
+
 The main purpose of this program is to continuously monitor the RF Unit ethernet frequency and PTT events to operate IO pins that in turn operate antenna and radio equipment on band changes and transmit/receive events.  The program is written in Python and should run on several computer and OS combinations like Linux and Windows and will at minimum display on screen what it finds.  It needs some way to operate relays and such so IO pins are required.  
 
 CPU boards like the Raspberry Pi run some form of Linux and have general purpose IO pins (GPIO) and are small and relatively low cost.  You could have i2c, serial, or USB connected IO if you add the code to operate them.  Depending on your equipment to be operated, the GPIO interface needs will vary.  GPIO is usually 3.3V or 5V with limited current handling and little or no noise or transient voltage protection.  You would not want to run it outside the house or any long distance unbuffered.
