@@ -104,36 +104,42 @@ By default, I have one and only one GPIO pin activated per band.  The ptt IO pin
                    'band_invert':False,       # set invert as needed for each pin.  Usually set to True for relay modules
                        'ptt_pin':21,          # For 3-line BCD this will be the single PTT out line
                     'ptt_invert':False,
+                     'ptt_delay':30,          # delay before PTT activates in milliseconds for amps and LNAs 
                  },
                  0x02 : {
                       'band_pin':19,          # For 3-line BCD this is the B (middle bit) line                    
                    'band_invert':False,
                        'ptt_pin':20,          # For 3-line BCD set to 0
                     'ptt_invert':False,
+                     'ptt_delay':30,
                  },
                  0x04 : {
                       'band_pin':13,          # For 3-line BCD this is the C (highest bit) line
                    'band_invert':False,
                        'ptt_pin':16,          # For 3-line BCD set to 0
                     'ptt_invert':True,
+                     'ptt_delay':30,
                  },
                  0x08 : {
                       'band_pin':6,           # For 3-line BCD set to 0
                    'band_invert':False,
                        'ptt_pin':12,          # For 3-line BCD set to 0
                     'ptt_invert':False,
+                     'ptt_delay':30,
                  },
                  0x10: {
                       'band_pin':5,           # For 3-line BCD set to 0
                    'band_invert':False,
                        'ptt_pin':1,           # For 3-line BCD set to 0
                     'ptt_invert':False,
+                     'ptt_delay':30,
                  },
                  0x20 : {
                       'band_pin':0,          # For 3-line BCD set to 0
                    'band_invert':False,
                        'ptt_pin':7,          # For 3-line BCD set to 0
                     'ptt_invert':False,
+                     'ptt_delay':30,
                 }
             }
 
@@ -149,7 +155,7 @@ _____________________________
 
 ### Controlling 'PiHat' relay module
 
-A module that plugs onto the Pi board is called a 'Pi Hat' module.  The relays modules I tried has optocouplers and required the band_invert and ptt_invert be set to True.  the config is nearly identical to the BCD config details in the comments in the above example depending on what you want to do with the relays.
+A module that plugs onto the Pi board is called a 'Pi Hat' module.  The relays modules I tried has optocouplers and required the band_invert and ptt_invert be set to True.  The config is nearly identical to the BCD config details in the comments in the above example depending on what you want to do with the relays.
 
 ______________________________
 
