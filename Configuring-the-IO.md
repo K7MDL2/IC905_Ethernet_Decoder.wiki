@@ -1,4 +1,4 @@
-Update May 30, 2026 to Rev 3.1 adding ptt_delay (per band) to config file, helps with amps and LNA switching.  Default is 30msec.
+Update May 30, 2026 : Program rev is now v3.1.  Added ptt_delay (per band) to config file, helps with amps and LNA switching. Default is 30msec.  Also added some data typing.
 
 The main purpose of this program is to continuously monitor the RF Unit ethernet frequency and PTT events to operate IO pins that in turn operate antenna and radio equipment on band changes and transmit/receive events.  The program is written in Python and should run on several computer and OS combinations like Linux and Windows and will at minimum display on screen what it finds.  It needs some way to operate relays and such so IO pins are required.  
 
